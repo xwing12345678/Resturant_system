@@ -4,3 +4,5 @@ __pycache__
 __pycache__/menu_item.cpython-314.pyc
 __pycache__/table.cpython-314.pyc
 .__pycache__
+__pycache__/
+*.pyc
