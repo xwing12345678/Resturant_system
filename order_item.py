@@ -27,7 +27,8 @@ class OrderItem:
             quantity: כמות (ברירת מחדל: 1)
             notes: הערות (ברירת מחדל: מחרוזת ריקה)
         """
-        raise NotImplementedError("Implement this method")
+        self._menu_item = menu_item
+
     
     # --- Properties ---
     
