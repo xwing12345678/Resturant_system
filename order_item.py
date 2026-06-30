@@ -1,7 +1,6 @@
 # order_item.py - מחלקת פריט בהזמנה
-
+import menu_item
 from menu_item import MenuItem
-
 
 class OrderItem:
     """
@@ -28,19 +27,20 @@ class OrderItem:
             notes: הערות (ברירת מחדל: מחרוזת ריקה)
         """
         self._menu_item = menu_item
+        self.quantity = quantity
+        self.notes = notes
 
     
     # --- Properties ---
     
     @property
     def menu_item(self) -> MenuItem:
-        """מחזיר את הפריט מהתפריט"""
-        raise NotImplementedError("Implement this method")
+        return self._menu_item
     
     @property
     def quantity(self) -> int:
         """מחזיר את הכמות"""
-        raise NotImplementedError("Implement this method")
+        return self._quantity
     
     @quantity.setter
     def quantity(self, value: int):
@@ -50,17 +50,19 @@ class OrderItem:
         דרישות:
         - אם הכמות קטנה מ-1, להעלות ValueError עם הודעה "Quantity must be at least 1"
         """
-        raise NotImplementedError("Implement this method")
-    
+        if not value > 1:
+            raise ValueError ("Quantity must be at least 1!")
+        self._quantity = value
+
     @property
     def notes(self) -> str:
         """מחזיר את ההערות"""
-        raise NotImplementedError("Implement this method")
+        return self._notes
     
     @notes.setter
     def notes(self, value: str):
         """קובע את ההערות"""
-        raise NotImplementedError("Implement this method")
+        self._notes = value
     
     @property
     def subtotal(self) -> float:
@@ -75,7 +77,12 @@ class OrderItem:
         Returns:
             מחיר × כמות
         """
-        raise NotImplementedError("Implement this method")
+        if MenuItem.get_category(self._menu_item) == "General":
+            subtotal = self._menu_item.price * self._quantity
+        else:
+            subtotal = self._menu_item.get_total_price() * self._quantity
+
+        return subtotal
     
     # --- Magic Methods ---
     
@@ -86,4 +93,6 @@ class OrderItem:
         Returns:
             "quantity x name = $subtotal" או "quantity x name = $subtotal (notes)"
         """
-        raise NotImplementedError("Implement this method")
+        if not self._notes:
+            return f"{self._quantity} x {self._menu_item.name} = $subtotal"
+        return f"{self._quantity} x {self._menu_item.name} = $subtotal ({self._notes})"

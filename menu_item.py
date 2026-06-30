@@ -1,6 +1,5 @@
 # menu_item.py - מחלקת פריט תפריט ותתי-מחלקות
 
-
 class MenuItem:
     def __init__(self,name : str,price : float,description : str = ""):
         self._name  = name
